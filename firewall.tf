@@ -82,7 +82,8 @@ locals {
       { comment = "Prometheus: Caddy- und Authentik-Metriken", proto = "tcp", dport = "9180,9300", source = local.fw_monitoring, dest = null },
     ]
     docs = [
-      { comment = "Paperless-ngx (Caddy, Blackbox)", proto = "tcp", dport = "8000", source = local.fw_web, dest = null },
+      { comment = "Nextcloud (Caddy, Blackbox)", proto = "tcp", dport = "8080", source = local.fw_web, dest = null },
+      # Paperless-ngx :8000 aus (IaC-salt features.paperless) - beim Wiedereinschalten zurueck.
     ]
     gateway = [
       { comment = "WireGuard von cloud-edge (Portweiterleitung FRITZ!Box)", proto = "udp", dport = "51820", source = null, dest = null },
