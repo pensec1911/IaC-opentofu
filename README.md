@@ -183,9 +183,9 @@ geoeffnete NSG-Ports oder eine gestoppte/zurueckgeholte Instanz.
 
 ## docs (pve01)
 
-- **docs** (.21, 4 CPU / 6 GB / 40 GB, vm_id 110): Paperless-ngx, spaeter Nextcloud (IaC-salt).
+- **docs** (.26, bis 2026-11-30 .21 — IP-Konflikt mit einem DHCP-Geraet, 4 CPU / 6 GB / 40 GB, vm_id 110): Paperless-ngx, spaeter Nextcloud (IaC-salt).
   RAM schon fuer beide. Dokumente auf der NAS: NFS-Freigabe
-  `/mnt/pool01/documents/paperless` (Child-Dataset, eigene Freigabe, nur Host .21,
+  `/mnt/pool01/documents/paperless` (Child-Dataset, eigene Freigabe, nur Host .26,
   Owner 979:979), Nextcloud spaeter `documents/nextcloud` genauso.
 - Firewall: Paperless :8000 nur von edge + monitoring; Nextcloud-Port kommt mit der Formula.
 - Nach dem Apply: `salt-key -a docs` auf dem Master.

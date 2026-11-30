@@ -1,6 +1,6 @@
 # docs: Paperless-ngx, spaeter Nextcloud auf derselben VM (IaC-salt
 # .claude/docs/roadmap.md "Next up"). Normale LAN-VM. Dokumente liegen auf der
-# NAS (NFS-Dataset /mnt/pool01/documents/paperless, nur fuer .21 freigegeben),
+# NAS (NFS-Dataset /mnt/pool01/documents/paperless, nur fuer .26 freigegeben),
 # lokal nur Postgres, Suchindex, Redis und Images. RAM schon fuer beide Apps.
 locals {
   node = "pve01"
@@ -15,7 +15,7 @@ module "vm" {
   vm_id       = 110
   template_id = var.template_ids[local.node]
 
-  ip_address = "192.168.178.21/24"
+  ip_address = "192.168.178.26/24"
   gateway    = "192.168.178.1"
 
   # OCR (Paperless) laeuft in Schueben, 4 Kerne halten das kurz.
