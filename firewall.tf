@@ -83,6 +83,7 @@ locals {
     ]
     docs = [
       { comment = "Nextcloud (Caddy, Blackbox)", proto = "tcp", dport = "8080", source = local.fw_web, dest = null },
+      { comment = "Backrest (Caddy, Blackbox)", proto = "tcp", dport = "9898", source = local.fw_web, dest = null },
       # Paperless-ngx :8000 aus (IaC-salt features.paperless) - beim Wiedereinschalten zurueck.
     ]
     gateway = [
