@@ -70,6 +70,13 @@ resource "proxmox_virtual_environment_vm" "this" {
   node_name = var.node_name
   vm_id     = var.vm_id
 
+  # Kein automatischer Reboot, wenn eine Aenderung nur beim Kaltstart greift
+  # (z.B. discard unten): ein volles apply wuerde sonst alle VMs auf einmal
+  # neu starten, auch forgejo mit dem State-Backend mitten im apply. Solche
+  # Aenderungen bleiben in Proxmox "pending" bis zu einem kontrollierten
+  # "qm reboot <id>" (wendet pending an; ein Reboot im Gast tut das nicht).
+  reboot_after_update = false
+
   clone {
     vm_id     = var.template_id
     node_name = coalesce(var.template_node_name, var.node_name)
@@ -90,6 +97,9 @@ resource "proxmox_virtual_environment_vm" "this" {
       datastore_id = "local-lvm"
       interface    = "scsi0"
       size         = var.disk_size
+      # local-lvm ist thin: ohne discard gibt fstrim im Gast geloeschte Bloecke
+      # nie an den Pool zurueck (pve03 stand bei 92 % bei ~47 GB realer Nutzung).
+      discard = "on"
     }
   }
 
