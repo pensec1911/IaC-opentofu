@@ -21,6 +21,11 @@ run "defaults_apply_expected_cpu_memory_and_clone_mode" {
   }
 
   assert {
+    condition     = proxmox_virtual_environment_vm.this.cpu[0].type == "host"
+    error_message = "cpu_type should default to host (qemu64 lacks AVX/SSE4.2)"
+  }
+
+  assert {
     condition     = proxmox_virtual_environment_vm.this.memory[0].dedicated == 2048
     error_message = "Default memory_mb should be 2048"
   }

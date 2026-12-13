@@ -64,6 +64,12 @@ variable "cpu_cores" {
   default     = 2
 }
 
+variable "cpu_type" {
+  description = "QEMU-CPU-Typ (host = CPU des Nodes durchreichen; sonst z.B. x86-64-v3)"
+  type        = string
+  default     = "host"
+}
+
 variable "memory_mb" {
   description = "RAM in MB für die VM"
   type        = number
