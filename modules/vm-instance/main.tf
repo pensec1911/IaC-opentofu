@@ -85,6 +85,12 @@ resource "proxmox_virtual_environment_vm" "this" {
 
   cpu {
     cores = var.cpu_cores
+    # Ohne type nimmt der Provider qemu64: kein SSE4.2/AVX/AVX2, Software-
+    # Transcoding (jellyfin, x264) und alles Vektorisierte laeuft deutlich
+    # langsamer. Live-Migration gibt es hier nicht (kein Shared Storage),
+    # also spricht nichts gegen die echte CPU des Nodes. Greift erst beim
+    # Kaltstart ("qm reboot <id>", reboot_after_update = false).
+    type = var.cpu_type
   }
 
   memory {
