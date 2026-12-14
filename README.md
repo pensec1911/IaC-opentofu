@@ -190,6 +190,16 @@ geoeffnete NSG-Ports oder eine gestoppte/zurueckgeholte Instanz.
 - Firewall: Paperless :8000 nur von edge + monitoring; Nextcloud-Port kommt mit der Formula.
 - Nach dem Apply: `salt-key -a docs` auf dem Master.
 
+## greenbone (pve01)
+
+- **greenbone** (.32, 4 CPU / 6 GB / 80 GB, vm_id 111): Greenbone Community Edition, Schwachstellen-
+  scanner, Scans von Hand in GSA (IaC-salt `formulas/greenbone`). 6 statt 8 GB, weil pve01 sonst
+  ueber die 30-GB-Grenze (32 GB minus 2 GB Host) geht; danach bleiben 1,5 GB frei.
+- Firewall: GSA :443 nur von edge + monitoring. Ausgehend offen (der Scan geht ins LAN).
+- Vor dem Apply pruefen, dass .32 nicht im DHCP-Bereich der FRITZ!Box liegt (bei docs gab es einen Konflikt).
+- Nach dem Apply: `salt-key -a greenbone` auf dem Master, dann IaC-salt `/deploy greenbone`
+  (manuelle Schritte: `formulas/greenbone/README.md`).
+
 ## CI: Plan in PRs + Drift-Check
 
 Forgejo Actions (`.forgejo/workflows/`, Runner `docker` auf forgejo):

@@ -90,6 +90,14 @@ module "docs" {
   ssh_public_key = var.ssh_public_key
 }
 
+# Greenbone Community Edition (IaC-salt).
+module "greenbone" {
+  source = "./vms/greenbone"
+
+  template_ids   = local.template_ids
+  ssh_public_key = var.ssh_public_key
+}
+
 locals {
   template_ids = { for node, tpl in module.debian13_template : node => tpl.vm_id }
 }
