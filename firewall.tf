@@ -84,6 +84,10 @@ locals {
     docs = [
       { comment = "Nextcloud (Caddy, Blackbox)", proto = "tcp", dport = "8080", source = local.fw_web, dest = null },
       { comment = "Backrest (Caddy, Blackbox)", proto = "tcp", dport = "9898", source = local.fw_web, dest = null },
+      { comment = "Syncthing GUI (Caddy, Blackbox)", proto = "tcp", dport = "8384", source = local.fw_web, dest = null },
+      # Peers: Laptop/Handys im LAN; das Tailnet kommt per gateway-SNAT aus dem LAN. Kein Relay.
+      { comment = "Syncthing Peers (Sync, QUIC)", proto = "tcp", dport = "22000", source = local.fw_lan, dest = null },
+      { comment = "Syncthing Peers (QUIC)", proto = "udp", dport = "22000", source = local.fw_lan, dest = null },
       # Paperless-ngx :8000 aus (IaC-salt features.paperless) - beim Wiedereinschalten zurueck.
     ]
     greenbone = [
