@@ -19,8 +19,10 @@ module "vm" {
   gateway    = "192.168.178.1"
 
   # OCR (Paperless) laeuft in Schueben, 4 Kerne halten das kurz.
+  # RAM: 7-Tage-Peak 1,2 GB (2026-12-15); 3 GB lassen >= 20 % Luft (capacity.md).
+  # Die uebrigen 3 GB gingen an greenbone.
   cpu_cores = 4
-  memory_mb = 6144
+  memory_mb = 3072
   disk_size = 40
 
   ssh_public_key      = var.ssh_public_key
