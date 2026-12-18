@@ -20,7 +20,7 @@ module "vm" {
 
   # OCR (Paperless) laeuft in Schueben, 4 Kerne halten das kurz.
   # RAM: 7-Tage-Peak 1,2 GB (2026-12-15); 3 GB lassen >= 20 % Luft (capacity.md).
-  # Die uebrigen 3 GB gingen an greenbone.
+  # Die uebrigen 3 GB gingen an greenbone (VM 2026-12-18 entfernt).
   cpu_cores = 4
   memory_mb = 3072
   disk_size = 40
