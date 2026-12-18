@@ -90,9 +90,6 @@ locals {
       { comment = "Syncthing Peers (QUIC)", proto = "udp", dport = "22000", source = local.fw_lan, dest = null },
       # Paperless-ngx :8000 aus (IaC-salt features.paperless) - beim Wiedereinschalten zurueck.
     ]
-    greenbone = [
-      { comment = "Greenbone GSA (Caddy, Blackbox)", proto = "tcp", dport = "443", source = local.fw_web, dest = null },
-    ]
     gateway = [
       { comment = "WireGuard von cloud-edge (Portweiterleitung FRITZ!Box)", proto = "udp", dport = "51820", source = null, dest = null },
       { comment = "Tailscale direkte Verbindungen", proto = "udp", dport = "41641", source = null, dest = null },
@@ -111,7 +108,6 @@ locals {
     gateway     = module.gateway
     wazuh       = module.wazuh
     docs        = module.docs
-    greenbone   = module.greenbone
   }
 }
 
